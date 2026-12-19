@@ -1,0 +1,33 @@
+@media(min-width:901px) and (pointer:fine){.scrub .journey{height:300svh}.scene{background-image:url(assets/poster-desktop-v2.webp)}}
+.services{background:#f1ede1;color:#18342b;border-radius:0 0 10vw 0}
+.services .label,.services h2 em{color:#216b49}
+.services .cards p,.services .service-list ul{color:#36574a}
+.services .order{background:#d2e8d9}
+#avaliacoes{background:radial-gradient(ellipse at 10% 65%,#276849,#103c2d 70%)}
+.workshop .label{color:#ff9a88}.workshop img{border:2px solid #bc5346}
+
+@media(min-width:901px) and (pointer:fine){
+  .scene::after{background:linear-gradient(90deg,#091716f0 0%,#091716ad 32%,#09171612 66%,transparent 82%),linear-gradient(0deg,#0917168c,transparent 25%)}
+  .desktop-immersive body>header{position:fixed;inset:0 0 auto;transition:opacity .26s ease,transform .26s ease}
+  .desktop-immersive body>header.hero-nav-hidden:not(:focus-within){opacity:0;transform:translateY(-100%);pointer-events:none}
+  .desktop-immersive .scene{min-height:100svh}
+  .desktop-immersive.scrub .scene{top:0;height:100svh}
+}
+
+.services .split{grid-template-columns:1fr;gap:.75rem;align-items:start}
+.services .services-intro{margin:0;font-size:clamp(1.05rem,2vw,1.25rem);color:#29483a}
+.services .cards article:nth-child(n) img{width:100%;margin:0;aspect-ratio:4/3;border-radius:1.5rem;border:1px solid #416d5a55;box-shadow:0 12px 32px #1a37202b}
+.services .cards article:nth-child(n){margin-inline:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards article>div{padding:clamp(1.1rem,3vw,2rem);background:#ffffff50;border:1px solid #416d5a33;border-radius:1.5rem}
+.service-list summary,.cards button{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem 1rem;border:1px solid #416d5a;border-radius:2rem;font-weight:700}
+.service-list summary::after,.faq summary::after{content:"+"}.service-list[open] summary::after,.faq details[open] summary::after{content:"−"}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;color:#edf9f1}
+.process .steps p,.faq details p{color:#d2e5dc}
+.steps li{grid-template-columns:2rem 1fr 1fr;column-gap:.6rem}
+.steps .process-cta{grid-column:2/-1;justify-self:start}
+.cta{min-height:52px;padding:1rem 1.5rem;font-size:clamp(1rem,1.45vw,1.15rem)}
+.contact .split{align-items:start}.contact .split>div:last-child{display:grid;justify-items:start}
+#avaliacoes em{font-style:normal}
+.workshop-map{width:100%;min-height:300px;border:1px solid #587b6a;border-radius:1.5rem;background:#163027}
+footer{color:#e1eee7;font-size:1rem}
+@media(max-width:700px){.services .cards article:nth-child(n){grid-template-columns:1fr}.steps li{grid-template-columns:1.6rem 1fr}}

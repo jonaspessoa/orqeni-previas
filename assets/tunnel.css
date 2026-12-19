@@ -1,0 +1,21 @@
+.tunnel{height:175svh;background:#102722}
+.tunnel-stage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;isolation:isolate;display:grid;place-items:center;perspective:1000px;background:radial-gradient(ellipse,#285143,#102722 72%)}
+.tunnel-copy{position:relative;z-index:2;text-align:center;width:min(90%,42rem)}
+.tunnel-copy h2{font-size:clamp(3.3rem,9vw,8rem);text-shadow:0 3px 28px #0c1918}
+.tunnel-copy p:not(.label){margin:1rem auto;max-width:31ch;background:#102722d9;border-radius:1rem;padding:.35rem}
+.tunnel-rings{position:absolute;width:min(78vw,740px);aspect-ratio:1;border:1px solid #a9efcb38;border-radius:50%;box-shadow:0 0 0 28px #a9efcb12,0 0 0 70px #a9efcb0d}
+.tunnel-plane{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.tunnel-card{position:absolute;width:clamp(120px,22vw,300px);margin:0;border-radius:1.25rem;overflow:hidden;background:#172c25;box-shadow:0 12px 36px #081311a0}
+.tunnel-card img{display:block;width:100%;height:auto}
+.tunnel-card figcaption{font-size:.72rem;padding:.45rem .65rem}
+.tunnel-card-0{left:7%;top:12%}.tunnel-card-1{right:6%;top:17%}.tunnel-card-2{right:14%;bottom:8%}
+@media(max-width:700px){.tunnel{height:155svh}.tunnel-card{width:34vw}.tunnel-card-0{left:0;top:6%}.tunnel-card-1{right:0;top:9%}.tunnel-card-2{right:5%;bottom:3%}}
+@media(prefers-reduced-motion:reduce){.tunnel{height:auto}.tunnel-stage{position:relative;top:auto;height:auto;min-height:24rem;padding:3rem 0}.tunnel-plane{display:none}}
+.tunnel-stage{background:radial-gradient(ellipse at 50% 56%,#a66b38 0%,#6e5030 18%,transparent 52%),radial-gradient(ellipse at 20% 26%,#237b54 0%,#124d3b 36%,#091e19 80%)}
+.tunnel-rings{border-color:#baffca85;box-shadow:0 0 0 28px #70f1a427,0 0 0 70px #70f1a414,inset 0 0 50px #e9b57433}
+.tunnel-copy h2{color:#fff4df}.tunnel-copy p:not(.label){background:#142820ed;color:#fff4df}
+
+@media(prefers-reduced-motion:no-preference){.tunnel{height:225svh}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.tunnel{height:195svh}}
+.tunnel-card-3{left:9%;bottom:7%}.tunnel-card-4{right:8%;top:11%}
+
