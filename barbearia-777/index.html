@@ -270,7 +270,48 @@ if (motion.matches && location.protocol !== 'file:') {
   addEventListener('resize', sync);
   sync();
 })();
-</script></body></html>
+</script><!--agendamento-->
+<style>
+.cards article{transition:outline-color .25s,transform .25s;outline:3px solid transparent;outline-offset:6px;border-radius:1.5rem}
+.cards article.escolhido{outline-color:#5ff2c0}
+.cards button .check{display:none}
+.cards article.escolhido button{background:#5ff2c0;color:#0a1512}
+.cards article.escolhido button .check{display:inline}
+.booking-bar{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,140%);z-index:60;width:min(94vw,34rem);display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:1.2rem;background:#0a1512f2;border:1px solid #5ff2c0;box-shadow:0 18px 50px #000a;transition:transform .35s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(8px)}
+.booking-bar.show{transform:translate(-50%,0)}
+.booking-bar .info{flex:1;min-width:0;color:#f5f1e8}
+.booking-bar .info small{display:block;opacity:.75;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.booking-bar .info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.booking-bar a{flex:none;background:#25d366;color:#06281a;font-weight:800;padding:.85rem 1.1rem;border-radius:.9rem;text-decoration:none}
+.booking-hint{display:flex;gap:1.2rem;flex-wrap:wrap;margin:0 0 1.2rem;font-weight:700}
+.booking-hint span b{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#5ff2c0;color:#0a1512;margin-right:.45rem}
+</style>
+<div class="booking-bar" id="bookingBar" role="region" aria-label="Agendamento">
+<div class="info"><small>Você escolheu</small><strong id="bookingService">—</strong></div>
+<a id="bookingLink" href="#" target="_blank" rel="noopener">Agendar no WhatsApp →</a>
+</div>
+<script>
+(() => {
+ const bar=document.getElementById('bookingBar'),label=document.getElementById('bookingService'),link=document.getElementById('bookingLink');
+ const cards=document.querySelector('.cards');
+ if(cards && !document.querySelector('.booking-hint')){
+   const hint=document.createElement('p');hint.className='booking-hint';
+   hint.innerHTML='<span><b>1</b>Escolha o serviço</span><span><b>2</b>Confirme o horário no WhatsApp</span>';
+   cards.before(hint);
+ }
+ document.querySelectorAll('.cards button').forEach(btn=>{
+   if(!btn.querySelector('.check')) btn.insertAdjacentHTML('beforeend',' <span class="check">✓</span>');
+   btn.addEventListener('click',()=>{
+     const art=btn.closest('article'),service=art.querySelector('h3').textContent.trim();
+     document.querySelectorAll('.cards article').forEach(a=>a.classList.toggle('escolhido',a===art));
+     label.textContent=service;
+     link.href='https://wa.me/5511934266783?text='+encodeURIComponent('Olá, Barbearia 777! Quero agendar: '+service+'. Quais horários vocês têm disponíveis?');
+     bar.classList.add('show');
+   });
+ });
+})();
+</script>
+<!--/agendamento--></body></html>
 
 
 
